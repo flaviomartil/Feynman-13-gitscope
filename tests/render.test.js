@@ -49,6 +49,29 @@ test('renderHtml produces one self-contained, accessible document', () => {
   assert.ok(html.includes('data-theme="dark"'));
 });
 
+test('print stylesheet overrides dark theme variables with light values', () => {
+  for (const html of [renderHtml(buildReport()), renderHtml(buildReport(), { theme: 'light' })]) {
+    const printStart = html.indexOf('@media print');
+    assert.ok(printStart !== -1, 'expected an @media print block');
+    const styleEnd = html.indexOf('</style>', printStart);
+    const printBlock = html.slice(printStart, styleEnd === -1 ? undefined : styleEnd);
+    assert.ok(printBlock.includes(':root'));
+    assert.ok(printBlock.includes('html[data-theme="dark"]'));
+    // Light values must win in print so dark-default reports stay readable on paper.
+    assert.ok(printBlock.includes('--bg: #f4f6fc'));
+    assert.ok(printBlock.includes('--surface: rgba(255,255,255,.9)'));
+    assert.ok(printBlock.includes('--text: #18203b'));
+    assert.ok(printBlock.includes('--border: rgba(94,112,164,.16)'));
+    assert.ok(printBlock.includes('--accent: #5b54e8'));
+    assert.ok(!printBlock.includes('--text: #eef1ff'));
+    assert.ok(!printBlock.includes('--bg: #080c1c'));
+    assert.ok(printBlock.includes('body::before') && /body::before\s*\{[^}]*display:\s*none/.test(printBlock));
+    assert.ok(/\.lang-fill\s*\{[^}]*print-color-adjust:\s*exact/.test(printBlock));
+    assert.ok(/\.hot-bar span\s*\{[^}]*print-color-adjust:\s*exact/.test(printBlock));
+    assert.ok(/\.stat::after\s*\{[^}]*print-color-adjust:\s*exact/.test(printBlock));
+  }
+});
+
 test('renderHtml honors the theme option and empty reports', () => {
   const light = renderHtml(buildReport(), { theme: 'light' });
   assert.ok(light.includes('data-theme="light"'));
