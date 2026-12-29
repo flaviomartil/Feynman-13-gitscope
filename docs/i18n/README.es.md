@@ -1,3 +1,5 @@
+![Banner de GitScope](../../assets/banner.svg)
+
 # GitScope
 
 **Vea su código de un vistazo.** Un solo comando convierte cualquier repositorio git en un hermoso mapa HTML interactivo y compartible, sin instalaciones, sin red y sin cuenta.
@@ -87,7 +89,7 @@ El informe resume la estructura de un repositorio en una sola página desplazabl
 
 ![Póster de ejemplo](../../assets/poster-preview.png)
 
-`--poster poster.svg` genera una tarjeta ordenada de 1200×630 con el nombre del repositorio, las estadísticas principales, las barras de lenguajes y un pie que dice **"Hecho con GitScope · github.com/Feynman-13/gitscope"**. Cuando comparte esa imagen en una entrada de blog, una presentación o un README, el crédito viaja con ella. Cualquier persona curiosa sobre cómo la creó tiene una ruta directa de regreso al proyecto: un enlace natural y opcional, en lugar de una exigencia. Usted controla si incluirlo, en cada ocasión.
+`--poster poster.svg` genera una tarjeta ordenada de 1200×630 con el nombre del repositorio, las estadísticas principales, las barras de lenguajes y un pie que dice **"Made with GitScope · github.com/Feynman-13/gitscope"**. Cuando comparte esa imagen en una entrada de blog, una presentación o un README, el crédito viaja con ella. Cualquier persona curiosa sobre cómo la creó tiene una ruta directa de regreso al proyecto: un enlace natural y opcional, en lugar de una exigencia. Usted controla si incluirlo, en cada ocasión.
 
 ¿Prefiere una insignia pequeña para su propio README? Use:
 
@@ -127,7 +129,7 @@ El repositorio incluye una Action compuesta, de modo que su CI puede generar un 
 
 La Action escribe la ruta del informe en su salida `report`, así que puede publicar el archivo donde quiera.
 
-## Aprenda más
+## Más información
 
 - [Página de destino en vivo](../../docs/index.html), un [informe de muestra](../../demo/report.html), el [mapa que el proyecto genera de sí mismo](../../docs/demo/gitscope-self.html) y una [vista rápida en línea](../../docs/online.html) que mapea cualquier repositorio público de GitHub en su navegador.
 - [Guía de contribución](../../CONTRIBUTING.md): se aceptan reportes de errores, ideas y pull requests.
